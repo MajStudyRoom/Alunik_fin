@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Minecraftia';
+  src: url('/fonts/MinecraftiaRegular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Minecraft Default';
+  src: url('/fonts/MinecraftDefault-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Paddis Handwritten';
+  src: url('/fonts/Paddis_Handwritten.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cactus Jack';
+  src: url('/fonts/Cactus-Jack.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Jost', sans-serif;
+    color: #0D294D;
+    background-color: #EFC9A9;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Requested typography roles */
+.font-regular {
+  font-family: 'Jost', sans-serif;
+}
+
+.font-jost-semibold {
+  font-family: 'Jost', sans-serif;
+  font-weight: 530;
+}
+
+.font-subhead {
+  font-family: 'Paddis Handwritten', 'Paddis Handwritten 4.3 Medium', 'Neucha', cursive;
+}
+
+.font-brand {
+  font-family: 'Cactus Jack', 'Amatic SC', cursive;
+}
+
+.font-button {
+  font-family: 'Minecraftia', 'Minecraft Default', 'Pixelify Sans', monospace;
+}
+
+/* Main page vertical pastel gradient matching Figma prototype */
+.bg-main-gradient {
+  background: linear-gradient(
+    180deg,
+    #EFC9A9 0%,
+    #E8D1AA 16%,
+    #D8E3AD 36%,
+    #BEE8B0 58%,
+    #96DEB3 80%,
+    #74D5B7 100%
+  );
+}
+
+/* Checkout page vertical pastel gradient matching Figma prototype */
+.bg-checkout-gradient {
+  background: linear-gradient(
+    180deg,
+    #CDEBAE 0%,
+    #AFE3AD 32%,
+    #8CD9B1 62%,
+    #50C6C2 100%
+  );
+}
+
+/* Green gradient rectangle behind glass dino matching screenshots */
+.bg-dino-rect {
+  background: linear-gradient(
+    180deg,
+    #7DCE95 0%,
+    #8DD186 48%,
+    #9ED571 100%
+  );
+}
+
+/* Solid filled navigation text with Figma interactive hover/active states */
+.nav-fill-main {
+  color: #EEF5CE;
+  transition: color 150ms ease;
+}
+
+.nav-fill-main:hover {
+  color: #C8E298;
+}
+
+.nav-fill-main:active {
+  color: #BFE04D;
+}
+
+.nav-fill-checkout {
+  color: #345B8D;
+  transition: color 150ms ease;
+}
+
+.nav-fill-checkout:hover {
+  color: #6981A0;
+}
+
+.nav-fill-checkout:active {
+  color: #1D3E69;
+}
+
+/* Buy / Pay button normal, hover, pressed states matching Figma sheet */
+.btn-buy-interactive {
+  background-color: #5475A2;
+  color: #F9F7E4;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.btn-buy-interactive:hover {
+  background-color: #6D89B0;
+  color: #EBE8D8;
+}
+
+.btn-buy-interactive:active {
+  background-color: #2F5384;
+  color: #F9F7E4;
+}
+
+/* Proportional container sizing for note PNG overlays */
+.note-container {
+  container-type: inline-size;
+}
+
+/* Colored silhouette helper for floating cobalt-blue dinos */
+.dino-blue-mask {
+  background-color: #345B8D;
+  -webkit-mask-image: url('/assets/aistudio/Long_dino_1_78cc5483.png');
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  mask-image: url('/assets/aistudio/Long_dino_1_78cc5483.png');
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+/* Colored silhouette helper for bottom pink face divider (#97375D) */
+.face-pink-mask {
+  background-color: #97375D;
+  -webkit-mask-image: url('/assets/aistudio/Face_illustration_1_287e4c2d.png');
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  mask-image: url('/assets/aistudio/Face_illustration_1_287e4c2d.png');
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+/* Steady slow looped marquee animations for face dividers */
+@keyframes faces-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes faces-rtl {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-faces-ltr {
+  display: flex;
+  width: max-content;
+  animation: faces-ltr 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-faces-rtl {
+  display: flex;
+  width: max-content;
+  animation: faces-rtl 42s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-faces-ltr,
+  .animate-faces-rtl {
+    animation: none;
+  }
+}
